@@ -1,0 +1,59 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check installer script
+        run: |
+          node --check scripts/install.mjs
+          node scripts/install.mjs --help
+          node scripts/install.mjs --dry-run
+
+      - name: Validate SKILL.md frontmatter and relative links
+        run: |
+          node -e "
+          const fs = require('fs');
+          const path = require('path');
+
+          const skill = fs.readFileSync('skills/readme-common-sense/SKILL.md', 'utf8');
+          const fm = skill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+          if (!fm) throw new Error('Missing YAML frontmatter in SKILL.md');
+          if (!/^name:\s*readme-common-sense$/m.test(fm[1])) throw new Error('Invalid name in SKILL.md');
+          if (!/^description:\s*.+$/m.test(fm[1])) throw new Error('Missing description in SKILL.md');
+
+          const mdFiles = [
+            'README.md',
+            'CONTRIBUTING.md',
+            'skills/readme-common-sense/SKILL.md',
+            'skills/readme-common-sense/references/archetypes.md',
+            'skills/readme-common-sense/references/anti-patterns.md',
+            'skills/readme-common-sense/references/examples.md',
+          ];
+          const fenceRe = new RegExp('\\x60{3}[\\s\\S]*?\\x60{3}', 'g');
+          const linkRe = /\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)/g;
+          for (const file of mdFiles) {
+            const text = fs.readFileSync(file, 'utf8').replace(fenceRe, '');
+            let m;
+            while ((m = linkRe.exec(text)) !== null) {
+              const target = m[1].trim();
+              if (/^https?:\/\//.test(target)) continue;
+              const resolved = path.resolve(path.dirname(file), target);
+              if (!fs.existsSync(resolved)) {
+                throw new Error('Broken link in ' + file + ': ' + target);
+              }
+            }
+          }
+          console.log('All validation checks passed.');
+          "
