@@ -38,9 +38,11 @@ Skip any question the repo or the user's prompt already definitively answers. If
 - **ALWAYS** put local contributor setup in `CONTRIBUTING.md` when the repo accepts contributions — not dumped at the top of a consumer-facing site's README.
 - **ONLY** include a self-hosting section (or a 1-line link to it) when the repository is genuinely intended to be forked or self-hosted by its users.
 
-### Accuracy & Privacy
+### Accuracy, Privacy & Reachable Assets
 - **NEVER** fabricate features, benchmarks, stats, star counts, screenshots, URLs, badges, CLI flags, env vars, or commands. Only state what you verified in the repo or the user explicitly provided.
 - **NEVER** leave `TODO`, `TBD`, `your-domain.com`, `username/repo`, or broken placeholder links in a finished README.
+- **NEVER** reference relative or local file paths (`./cover.png`, `assets/demo.gif`) in markdown rendered **outside** the repository (dev.to, Hashnode, npm/PyPI package pages, GitHub Release notes, external posts) — external platforms cannot read your PC. Always use a verified public HTTPS URL, or omit the field and tell the user to upload the file in that platform's UI.
+- **NEVER** link to git-ignored or untracked files inside a committed `README.md`.
 - **NEVER** leak local machine paths (`C:\Users\...`, `/Users/...`, `d:\...`), internal hostnames, private emails, API keys, tokens, real `.env` values, or agent/system prompts.
 
 ### Clarity, Aesthetics & Anti-Slop

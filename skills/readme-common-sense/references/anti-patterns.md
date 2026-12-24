@@ -51,3 +51,8 @@ Every item below is a common failure mode when AI agents generate READMEs. Check
 - **Symptom:** A repository for a tool/skill/linter breaks its own rules in its own `README.md`.
 - **Why it's wrong:** Instantly undermines credibility.
 - **Fix:** Always audit the repo's own `README.md` against the rules it ships.
+
+## 11. Unreachable Local / Relative Asset Paths (External Platforms & Git-Ignored Files)
+- **Symptom:** Putting `cover_image: ./cover.png` or `![demo](./demo.gif)` into content rendered outside the repo (dev.to, Hashnode, npm/PyPI descriptions, release notes), or referencing a git-ignored/untracked file from `README.md`.
+- **Why it's wrong:** External platforms cannot access files on your local PC, and git-ignored files won't exist on GitHub — the image or link breaks immediately.
+- **Fix:** Only use relative paths for **committed files inside the same repo** rendered on that repo host. Everywhere else, use a verified public HTTPS URL (e.g. a real hosted asset) or omit the path and tell the user to upload the image directly.
