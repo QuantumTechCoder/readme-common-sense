@@ -15,17 +15,24 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check installer script
+      - name: Check installer and packager scripts
         run: |
           node --check scripts/install.mjs
           node scripts/install.mjs --help
           node scripts/install.mjs --dry-run
+          node --check scripts/package.mjs
+          node scripts/package.mjs
 
-      - name: Validate SKILL.md frontmatter and relative links
+      - name: Validate plugin manifest, SKILL.md frontmatter, and relative links
         run: |
           node -e "
           const fs = require('fs');
           const path = require('path');
+
+          const manifest = JSON.parse(fs.readFileSync('.claude-plugin/plugin.json', 'utf8'));
+          if (!/^[a-z0-9][a-z0-9-_]*$/.test(manifest.name || '')) throw new Error('Invalid plugin name');
+          if (!/^\d+\.\d+\.\d+/.test(manifest.version || '')) throw new Error('Invalid plugin version');
+          if (!manifest.description) throw new Error('Missing plugin description');
 
           const skill = fs.readFileSync('skills/readme-common-sense/SKILL.md', 'utf8');
           const fm = skill.match(/^---\r?\n([\s\S]*?)\r?\n---/);
