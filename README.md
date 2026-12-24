@@ -1,10 +1,22 @@
-# readme-common-sense
+<p align="center">
+  <img src="assets/banner.svg" alt="readme-common-sense — READMEs written for the reader, not the owner." width="100%" />
+</p>
 
-An Agent Skill that teaches AI coding agents to write READMEs for the right audience — not the person who deployed the repo.
+<p align="center">
+  <a href="https://github.com/QuantumTechCoder/readme-common-sense/actions/workflows/validate.yml"><img src="https://github.com/QuantumTechCoder/readme-common-sense/actions/workflows/validate.yml/badge.svg" alt="Validate" /></a>
+  <a href="https://github.com/QuantumTechCoder/readme-common-sense/releases/latest"><img src="https://img.shields.io/github/v/release/QuantumTechCoder/readme-common-sense?style=flat&color=22d3ee" alt="Latest Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0" /></a>
+</p>
 
-AI agents routinely dump owner-facing hosting steps (Cloudflare Pages, Vercel, DNS, `.env` secrets) into public website READMEs, invent badges, leak local paths, and pad simple repos with filler. This skill stops that across Claude Code, Antigravity, Codex, OpenCode, and Cursor.
+<p align="center">
+  An Agent Skill that stops AI coding agents from writing clueless, owner-facing, or slop-filled READMEs.
+</p>
 
-## Install
+---
+
+AI agents routinely dump Cloudflare Pages/Vercel deploy steps into public website READMEs, invent badges and flags, leak local paths, and pad simple repos with filler. **`readme-common-sense`** gives Claude Code, Antigravity, Codex, OpenCode, and Cursor the judgment to write sleek, modern, audience-first READMEs instead.
+
+## ⚡ Install
 
 Using `npx skills`:
 
@@ -12,7 +24,7 @@ Using `npx skills`:
 npx skills add QuantumTechCoder/readme-common-sense
 ```
 
-Or clone and install locally with the included helper (zero dependencies, requires Node.js):
+Or clone and install locally with the zero-dependency Node.js helper:
 
 ```sh
 git clone https://github.com/QuantumTechCoder/readme-common-sense.git
@@ -20,29 +32,30 @@ cd readme-common-sense
 node scripts/install.mjs
 ```
 
-Pass `--target claude`, `--target antigravity`, `--target codex`, `--target opencode`, or `--dir <path>` to install to a single location.
+Install to a single agent with `--target claude`, `--target antigravity`, `--target codex`, `--target opencode`, or `--dir <path>`.
 
 ### Rule File Adapters
 
-If your agent uses instruction files instead of Agent Skills, copy the matching snippet from [`adapters/`](adapters/):
+For tools that read instruction files instead of Agent Skills, copy the matching snippet from [`adapters/`](adapters/):
 
-- [`adapters/AGENTS.md`](adapters/AGENTS.md) — Codex, OpenCode, and `AGENTS.md`-compatible tools
-- [`adapters/CLAUDE.md`](adapters/CLAUDE.md) — Claude Code
-- [`adapters/cursor-readme-common-sense.mdc`](adapters/cursor-readme-common-sense.mdc) — Cursor
+| Agent / Tool | Adapter File |
+| :--- | :--- |
+| Codex, OpenCode, etc. | [`adapters/AGENTS.md`](adapters/AGENTS.md) |
+| Claude Code | [`adapters/CLAUDE.md`](adapters/CLAUDE.md) |
+| Cursor | [`adapters/cursor-readme-common-sense.mdc`](adapters/cursor-readme-common-sense.mdc) |
 
 ## What It Enforces
 
 - **Inspects repo signals first** before drafting or rewriting anything.
 - **Confirms genuine ambiguities** with 2–3 short questions (missing live URL, self-hosting intent, public vs. private) instead of guessing.
 - **Keeps owner-facing deploy steps out of public READMEs** — and avoids spawning unrequested `DEPLOY.md` files.
-- **Matches structure to repo type** (hosted sites, self-hostable apps, libraries, CLIs, extensions, templates, hardware, private repos, agent skills).
-- **Verifies facts and protects privacy** — no fabricated flags, fake badges, `TODO` placeholders, local paths, or leaked secrets.
-- **Cuts AI slop** — plain language, proportional length, primary action near the top, and minimal edits to good existing READMEs.
+- **Matches layout to repo type** (hosted websites, self-hostable apps, libraries, CLIs, extensions, templates, hardware, private repos, agent skills).
+- **Keeps READMEs sleek and modern** — verified badges only, real screenshots/GIFs/videos when applicable, crisp hierarchy, and minimal tasteful emoji.
+- **Verifies facts and protects privacy** — zero fabricated flags, fake badges, leaked local paths, or secrets.
+- **Cuts AI slop** and preserves accurate human-written sections on edits.
 
-## Contributing
+## Contributing & License
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
+Contributions (especially real-world AI README fails) are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Licensed under the [GNU General Public License v3.0](LICENSE).
