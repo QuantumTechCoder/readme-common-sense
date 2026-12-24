@@ -37,10 +37,10 @@ Every item below is a common failure mode when AI agents generate READMEs. Check
 - **Why it's wrong:** Zero signal; adds clutter that rots on the next commit.
 - **Fix:** Omit the directory tree unless the project is a starter/template or complex monorepo where layout matters.
 
-## 8. AI-Slop Tone & Visual Clutter
-- **Symptom:** Phrases like *"Seamlessly supercharge your workflow with our cutting-edge, comprehensive, blazingly fast solution"*, emoji on every heading, or a Table of Contents on a 60-line README.
-- **Why it's wrong:** Sounds synthetic and wastes the reader's time.
-- **Fix:** Use plain, concrete verbs and short sentences. Let structure speak for itself.
+## 8. AI-Slop Tone, Emoji Spam & Flat Text Walls
+- **Symptom:** Phrases like *"Seamlessly supercharge your workflow with our cutting-edge, comprehensive, blazingly fast solution"*, emoji jammed onto every heading, fake vanity badges, a Table of Contents on a 60-line README, OR a dry wall of plain text with zero visual hierarchy or screenshots when a real preview belongs.
+- **Why it's wrong:** Both extremes (chaotic emoji spam and lifeless walls of text) make readers bounce.
+- **Fix:** Aim for sleek, modern polish: crisp heading hierarchy, real verified badges only, real screenshots/GIFs/videos when applicable, tasteful minimal emoji, and plain concrete prose.
 
 ## 9. Bulldozing a Good Existing README
 - **Symptom:** User asks to add one section or fix a typo, and the agent rewrites the whole README in generic AI prose, deleting custom screenshots or voice.

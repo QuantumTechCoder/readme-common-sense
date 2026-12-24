@@ -43,12 +43,15 @@ Skip any question the repo or the user's prompt already definitively answers. If
 - **NEVER** leave `TODO`, `TBD`, `your-domain.com`, `username/repo`, or broken placeholder links in a finished README.
 - **NEVER** leak local machine paths (`C:\Users\...`, `/Users/...`, `d:\...`), internal hostnames, private emails, API keys, tokens, real `.env` values, or agent/system prompts.
 
-### Clarity & Anti-Slop
-- **ALWAYS** open with the project name and a single plain sentence saying what it does and who it's for.
+### Clarity, Aesthetics & Anti-Slop
+- **ALWAYS** make the README sleek, modern, visually inviting, and scannable — strong heading hierarchy, generous whitespace, crisp tables or short bullet lists, and clear call-to-action buttons/links.
+- **ALWAYS** open with the project name, a single plain sentence saying what it does and who it's for, and (when relevant) a tight row of **real, verified badges** (license, real CI status, latest release, package version) — never fake or hardcoded vanity badges.
+- **ALWAYS** showcase real visuals when applicable: hero banner, screenshots, demo `.gif`s, or short video embeds (for UIs, web apps, CLIs with visual output, games, hardware, or extensions). If none exist yet, do not invent dead image links — mention to the user that a real screenshot/GIF would elevate it.
 - **ALWAYS** put the primary action (live link, install command, or minimal usage example) inside the first screenful.
-- **NEVER** bloat a README with AI-slop filler ("seamlessly", "supercharge", "cutting-edge", "comprehensive", "leverage", "unlock the power of", "game-changing"), emoji walls, fake shields.io badges, decorative ASCII art, or a Table of Contents on a short README.
+- **ALWAYS** use emoji sparingly and purposefully (e.g., an occasional anchor icon where it improves scannability) — zero emoji walls or emojis jammed onto every heading.
+- **NEVER** bloat a README with AI-slop filler ("seamlessly", "supercharge", "cutting-edge", "comprehensive", "leverage", "unlock the power of", "game-changing"), decorative ASCII art, or a Table of Contents on a short README.
 - **NEVER** dump a line-by-line folder tree tour unless the repository is specifically a template, boilerplate, or complex monorepo where structure *is* the product.
-- **ALWAYS** match length to project complexity. A simple site needs 20–50 crisp lines, not a 300-line textbook.
+- **ALWAYS** match length to project complexity. A simple site needs 25–60 crisp lines, not a 300-line textbook.
 - **ALWAYS** preserve accurate human-written sections, screenshots, and voice when updating an existing README instead of rewriting everything from scratch.
 
 ## 4. Reference Guides (Load Only When Needed)
@@ -67,5 +70,5 @@ Verify every item before finalizing a README:
 4. **Action check:** Is the main action (live URL, install, or usage) immediately visible near the top?
 5. **Accuracy check:** Is every command, flag, link, feature, and file reference verified?
 6. **Privacy check:** Are there zero local paths, secrets, real `.env` values, or internal notes?
-7. **Slop & length check:** Is it free of hype words, emoji clutter, fake badges, and unnecessary bloat?
+7. **Aesthetics & slop check:** Is it sleek, modern, and scannable with only verified badges, real visuals where applicable, minimal tasteful emoji, and zero hype/bloat?
 8. **Link check:** Do all relative links point to files that actually exist in the repo?
