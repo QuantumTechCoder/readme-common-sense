@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/QuantumTechCoder/readme-common-sense/actions/workflows/validate.yml"><img src="https://github.com/QuantumTechCoder/readme-common-sense/actions/workflows/validate.yml/badge.svg" alt="Validate" /></a>
   <a href="https://github.com/QuantumTechCoder/readme-common-sense/releases/latest"><img src="https://img.shields.io/github/v/release/QuantumTechCoder/readme-common-sense?style=flat&color=22d3ee" alt="Latest Release" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
@@ -41,6 +41,19 @@ Upload directly at [claude.ai/plugins/new/upload](https://claude.ai/plugins/new/
 - Download **`readme-common-sense.plugin`**, **`readme-common-sense.zip`**, or **`readme-common-sense.skill`** from the [latest release](https://github.com/QuantumTechCoder/readme-common-sense/releases/latest) and drag it in.
 - Or build all three locally with `node scripts/package.mjs`.
 
+<details>
+<summary><strong>Preview in Claude.ai Web</strong></summary>
+
+<p align="center">
+  <img src="assets/claude-plugin-added.png" alt="readme-common-sense installed as a plugin in Claude.ai web" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/claude-slash-command.png" alt="Invoking /readme-common-sense in Claude.ai web chat" width="49%" />
+  <img src="assets/claude-verified.png" alt="Claude.ai confirming SKILL.md and all three reference files loaded cleanly" width="49%" />
+</p>
+
+</details>
+
 ### Rule File Adapters
 
 For tools that read instruction files instead of Agent Skills, copy the matching snippet from [`adapters/`](adapters/):
@@ -65,4 +78,4 @@ For tools that read instruction files instead of Agent Skills, copy the matching
 
 Contributions (especially real-world AI README fails) are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licensed under the [GNU General Public License v3.0](LICENSE).
+Licensed under the [MIT License](LICENSE).
