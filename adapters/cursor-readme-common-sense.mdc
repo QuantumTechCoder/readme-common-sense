@@ -1,0 +1,16 @@
+---
+description: Common-sense rules for writing and updating README files for the right audience without owner-facing deploy leaks or AI slop.
+globs: "**/README*"
+alwaysApply: false
+---
+
+When creating, rewriting, or updating a README:
+
+1. Inspect repo signals first (`package.json`, `wrangler.toml`, `vercel.json`, `netlify.toml`, `CNAME`, `LICENSE`, `git remote -v`).
+2. Briefly confirm inferred audience/repo type with 2–3 short questions only when genuinely ambiguous (live URL, self-hosting intent, public vs. private).
+3. Write strictly for the reader discovering the repo — never the owner who built or deployed it.
+4. For hosted websites/apps, NEVER include owner-facing deployment, hosting, DNS, or CI steps in `README.md`, and do NOT create an unrequested `DEPLOY.md`. Put contributor setup in `CONTRIBUTING.md`.
+5. Never fabricate features, metrics, badges, commands, flags, or URLs. Leave zero `TODO` or placeholder links.
+6. Never leak local paths, secrets, real `.env` values, or internal notes.
+7. Keep prose concise and concrete. Avoid AI-slop buzzwords, emoji walls, fake badges, and unnecessary folder-tree tours.
+8. Preserve accurate human-written sections when updating an existing README.

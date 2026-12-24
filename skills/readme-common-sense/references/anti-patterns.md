@@ -1,0 +1,53 @@
+# README Anti-Patterns
+
+Every item below is a common failure mode when AI agents generate READMEs. Check your draft against this list.
+
+## 1. Hosting / Deploy Leak on a Live Website
+- **Symptom:** The README of a deployed Cloudflare Pages, Vercel, or Netlify site has "How to Deploy", "Connect your GitHub repo to Cloudflare Pages", "Set build command to `npm run build`", or "Configure DNS".
+- **Why it's wrong:** Public visitors are not trying to re-host your website — they want to know what it is and open it.
+- **Fix:** Lead with the live URL and what the app does. Keep owner deployment steps completely out of `README.md`.
+
+## 2. Unrequested `DEPLOY.md` Sprawl
+- **Symptom:** After removing deploy steps from `README.md`, the agent automatically creates a brand-new `DEPLOY.md` nobody asked for.
+- **Why it's wrong:** Extra unrequested documentation becomes stale noise in the repo.
+- **Fix:** Simply omit deployment docs unless the user explicitly asks for `DEPLOY.md` (or `docs/deployment.md`).
+
+## 3. "Clone and Run `npm run dev`" as the Primary CTA for a Consumer Site
+- **Symptom:** A portfolio, landing page, or web tool tells regular visitors to clone the repo and start a dev server just to use it.
+- **Why it's wrong:** Treats end-users like contributors.
+- **Fix:** Put the live link first. If contributors are welcome, add a single line linking to `CONTRIBUTING.md`.
+
+## 4. Hallucinated Commands, Flags, URLs, or Badges
+- **Symptom:** Invented shields.io badges, made-up CLI flags, nonexistent `npm run` scripts, or fake benchmark numbers.
+- **Why it's wrong:** Breaks immediately and erodes trust.
+- **Fix:** Verify every script, flag, file path, and URL directly from the repository before writing it.
+
+## 5. Placeholder Text & Dead Links
+- **Symptom:** `https://your-site.pages.dev`, `yourusername/your-repo`, `TODO: add screenshot`, or links to missing docs.
+- **Why it's wrong:** Looks unfinished and careless.
+- **Fix:** Ask the user for the real URL if missing, or omit the section until it exists.
+
+## 6. Leaked Local Paths, Secrets, or Internal Notes
+- **Symptom:** Absolute paths (`C:\Users\name\...`, `/Users/name/...`), internal IPs, real API tokens, `.env` values, or leftover agent instructions.
+- **Why it's wrong:** Security/privacy leak and useless to anyone else.
+- **Fix:** Strip all machine-specific paths and secrets. Use clearly fake placeholders only when documenting a genuinely required config key.
+
+## 7. File-by-File Repo Tour Bloat
+- **Symptom:** A 50-line ASCII directory tree explaining that `index.html` is the HTML file and `package.json` contains dependencies.
+- **Why it's wrong:** Zero signal; adds clutter that rots on the next commit.
+- **Fix:** Omit the directory tree unless the project is a starter/template or complex monorepo where layout matters.
+
+## 8. AI-Slop Tone & Visual Clutter
+- **Symptom:** Phrases like *"Seamlessly supercharge your workflow with our cutting-edge, comprehensive, blazingly fast solution"*, emoji on every heading, or a Table of Contents on a 60-line README.
+- **Why it's wrong:** Sounds synthetic and wastes the reader's time.
+- **Fix:** Use plain, concrete verbs and short sentences. Let structure speak for itself.
+
+## 9. Bulldozing a Good Existing README
+- **Symptom:** User asks to add one section or fix a typo, and the agent rewrites the whole README in generic AI prose, deleting custom screenshots or voice.
+- **Why it's wrong:** Destroys intentional human curation.
+- **Fix:** Make minimal, targeted edits when the existing README is already solid.
+
+## 10. Dogfood Failure (Meta Repos)
+- **Symptom:** A repository for a tool/skill/linter breaks its own rules in its own `README.md`.
+- **Why it's wrong:** Instantly undermines credibility.
+- **Fix:** Always audit the repo's own `README.md` against the rules it ships.
