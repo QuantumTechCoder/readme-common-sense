@@ -1,0 +1,30 @@
+name: New Anti-Pattern
+description: Propose a real-world README failure mode to add to the anti-patterns catalog.
+title: "[anti-pattern]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Anti-pattern name
+      placeholder: e.g. Dumping internal CI secrets into the public README
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What the AI agent wrote (symptom)
+      description: Paste a short redacted example of the bad README snippet.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should have done instead
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent(s) did this? (optional)
+      placeholder: e.g. Claude Code, Codex, OpenCode, Antigravity, Cursor
