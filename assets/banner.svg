@@ -61,7 +61,7 @@
   <!-- Center Title Block -->
   <g text-anchor="middle">
     <rect x="520" y="92" width="240" height="30" rx="15" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35"/>
-    <text x="640" y="111" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="1">AGENT SKILL · GPL-3.0</text>
+    <text x="640" y="111" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="1">AGENT SKILL · MIT</text>
 
     <text x="640" y="198" fill="url(#titleGrad)" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6">readme-common-sense</text>
 

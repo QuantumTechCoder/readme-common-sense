@@ -1,7 +1,7 @@
 {
   "name": "readme-common-sense",
   "displayName": "README Common Sense",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Common-sense rules for writing and updating repository READMEs for the right audience — preventing owner-facing deploy leaks, fabricated claims, unreachable local paths, and AI slop.",
   "author": {
     "name": "QuantumTechCoder",
@@ -9,7 +9,7 @@
   },
   "homepage": "https://github.com/QuantumTechCoder/readme-common-sense",
   "repository": "https://github.com/QuantumTechCoder/readme-common-sense",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "keywords": [
     "readme",
     "documentation",

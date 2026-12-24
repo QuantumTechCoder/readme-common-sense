@@ -46,7 +46,7 @@ Minimal daily habit tracker with streak history and local-first storage.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local development notes.
 
 ## License
-[GPL-3.0](LICENSE)
+[MIT](LICENSE)
 ```
 
 ---
@@ -84,7 +84,7 @@ logtrim app.log --level error --since 2h
 logtrim app.log --max-lines 500 -o recent.log
 
 ## License
-[GPL-3.0](LICENSE)
+[MIT](LICENSE)
 ```
 
 ---
