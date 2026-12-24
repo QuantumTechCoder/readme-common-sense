@@ -34,6 +34,13 @@ node scripts/install.mjs
 
 Install to a single agent with `--target claude`, `--target antigravity`, `--target codex`, `--target opencode`, or `--dir <path>`.
 
+### Claude.ai (Web)
+
+Upload directly at [claude.ai/plugins/new/upload](https://claude.ai/plugins/new/upload):
+
+- Download **`readme-common-sense.plugin`**, **`readme-common-sense.zip`**, or **`readme-common-sense.skill`** from the [latest release](https://github.com/QuantumTechCoder/readme-common-sense/releases/latest) and drag it in.
+- Or build all three locally with `node scripts/package.mjs`.
+
 ### Rule File Adapters
 
 For tools that read instruction files instead of Agent Skills, copy the matching snippet from [`adapters/`](adapters/):
