@@ -14,7 +14,7 @@
 
 ---
 
-AI agents routinely dump Cloudflare Pages/Vercel deploy steps into public website READMEs, invent badges and flags, leak local paths, and pad simple repos with filler. **`readme-common-sense`** gives Claude Code, Antigravity, Codex, OpenCode, and Cursor the judgment to write sleek, modern, audience-first READMEs instead.
+AI agents routinely dump Cloudflare Pages/Vercel deploy steps into public website READMEs, invent badges and flags, leak local paths, and pad simple repos with filler. **`readme-common-sense`** gives Claude Code, Claude.ai, Antigravity, Codex, OpenCode, jcode, and Cursor the judgment to write sleek, modern, audience-first READMEs instead.
 
 ## ⚡ Install
 
@@ -24,7 +24,9 @@ Using `npx skills`:
 npx skills add QuantumTechCoder/readme-common-sense
 ```
 
-Or clone and install locally with the zero-dependency Node.js helper:
+### Universal Installer (Recommended for OpenCode, jcode & All Agents)
+
+If `npx skills` doesn't support your CLI version (for example `opencode/cli@2.4.5` or `jcode`), use the zero-dependency Node.js installer directly:
 
 ```sh
 git clone https://github.com/QuantumTechCoder/readme-common-sense.git
@@ -32,7 +34,21 @@ cd readme-common-sense
 node scripts/install.mjs
 ```
 
-Install to a single agent with `--target claude`, `--target antigravity`, `--target codex`, `--target opencode`, or `--dir <path>`.
+Supported `--target` values:
+
+| Target | Global Path | Project Path (`--local`) |
+| :--- | :--- | :--- |
+| `agents` *(universal)* | `~/.agents/skills/readme-common-sense` | `./.agents/skills/readme-common-sense` |
+| `opencode` | `~/.config/opencode/skills/readme-common-sense` | `./.opencode/skills/readme-common-sense` |
+| `jcode` | `~/.jcode/skills/readme-common-sense` | `./.jcode/skills/readme-common-sense` |
+| `claude` | `~/.claude/skills/readme-common-sense` | `./.claude/skills/readme-common-sense` |
+| `antigravity` | `~/.gemini/antigravity/skills/readme-common-sense` | `./.gemini/antigravity/skills/readme-common-sense` |
+| `codex` | `~/.codex/skills/readme-common-sense` | `./.codex/skills/readme-common-sense` |
+| `cursor` | `~/.cursor/skills/readme-common-sense` | `./.cursor/skills/readme-common-sense` |
+
+Use `--dir <path>` for any other custom agent skills directory, or `--dry-run` to preview first.
+
+> **Tip:** OpenCode and jcode both discover skills from the universal `~/.agents/skills/` path too (`node scripts/install.mjs --target agents`), and let you invoke the skill with `/readme-common-sense`.
 
 ### Claude.ai (Web)
 
