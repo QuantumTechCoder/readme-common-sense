@@ -1,13 +1,17 @@
-# README Archetypes
+# README Archetypes (Composable)
 
-Use the row that matches the repository. Include only what serves that reader.
+Real-world repositories often combine multiple archetypes. **Compose** the rows that apply instead of forcing a repo into a single box:
+- `Library + CLI` → include install, minimal code API example, **and** CLI usage/flags.
+- `CLI + GitHub Action + Reusable Workflow` → include CLI install/usage, Action inputs/outputs/permissions/secrets, **and** a caller workflow snippet.
+- **Monorepos:** Check `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `Cargo.toml` `[workspace]`, or `go.work` first. Document the user-facing packages under `apps/*` / `packages/*`, not the private root's internal scripts.
 
 | Repo Type | Primary Reader | Belongs in README | Keep OUT of README |
 | :--- | :--- | :--- | :--- |
 | **Hosted Website / Web App** (Cloudflare Pages, Vercel, Netlify, GH Pages) | End-user visiting or discovering the site | Hero banner/screenshot (if real), name, 1-line pitch, live URL, real badges (license/release), key features, brief link to `CONTRIBUTING.md` / `LICENSE` | Deploy steps, DNS/dashboard guides, `.env` setup, `npm run build`, CI secrets, `git clone` as the primary call to action |
 | **Open-Source Self-Hostable App** | User who wants to run their own instance | Name, pitch, real screenshot/GIF, live demo (if any), real badges (license/CI/release), features, minimal self-host command or link to self-host docs, config variables that *users* actually set, `LICENSE` | Owner's personal domain/account steps, internal hosting migration notes, unverified cloud buttons |
-| **Library / Package / SDK** | Developer importing it into code | Name, pitch, real badges (version/CI/license), install command, smallest working code example, key API summary or docs link, compatibility/runtime reqs, `LICENSE` | Tutorial essays, contributor release process, internal CI scripts |
+| **Library / Package / SDK** | Developer importing it into code | Name, pitch, real badges (version/CI/license), install command, smallest working code example, key API summary/type caveats or docs link, compatibility/runtime reqs, `LICENSE` | Tutorial essays, contributor release process, internal CI scripts |
 | **CLI Tool** | Developer/user running it in a terminal | Name, pitch, real demo GIF/screenshot (if applicable), real badges (version/CI/license), install command, 2–4 real usage examples with verified flags, brief link to full `--help`/docs, `LICENSE` | Source file tours, build pipeline minutiae |
+| **GitHub Action / Reusable Workflow** | Developer calling the action/workflow in CI | Name, pitch, minimal caller workflow YAML snippet, inputs/outputs table, **required permissions & secrets** (essential user-facing info!), version pinning note, `LICENSE` | Maintainer's internal release/marketplace publishing checklists |
 | **Browser Extension / Desktop / Mobile App** | End-user installing the app | Name, pitch, store/release download link, real screenshots/demo video, real badges, what permissions it needs (if relevant), brief FAQ if needed, `LICENSE` | Developer signing certs, store submission guides, local toolchain setup |
 | **Template / Starter / Boilerplate** | Developer starting a new project from it | Name, pitch, what's included, quick-start command to scaffold/clone, brief directory map (since structure *is* the product), `LICENSE` | Long essays explaining basic framework concepts |
 | **Hardware / Embedded / Robotics** | Maker/engineer building or flashing it | Name, pitch, real photo/diagram, bill of materials (if applicable), wiring/pinout summary, flash/upload steps, safety note if high voltage/mechanical, `LICENSE` | Generic IDE installation tutorials |
