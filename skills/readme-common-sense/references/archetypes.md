@@ -3,7 +3,7 @@
 Real-world repositories often combine multiple archetypes. **Compose** the rows that apply instead of forcing a repo into a single box:
 - `Library + CLI` → include install, minimal code API example, **and** CLI usage/flags.
 - `CLI + GitHub Action + Reusable Workflow` → include CLI install/usage, Action inputs/outputs/permissions/secrets, **and** a caller workflow snippet.
-- **Monorepos:** Check `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `Cargo.toml` `[workspace]`, or `go.work` first. Document the user-facing packages under `apps/*` / `packages/*`, not the private root's internal scripts.
+- **Monorepos & polyglot multi-project repos:** Check `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `*.sln` / `*.slnx`, `[tool.uv.workspace]`, `settings.gradle*`, `Cargo.toml` `[workspace]`, `go.work`, or `WORKSPACE` / `MODULE.bazel` first. If none match, count project manifests underneath the root (`package.json`, `pyproject.toml`, `*.csproj`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle*`, skipping `node_modules`, `bin`, `obj`, `target`, `dist`, `.venv`) — **2+ manifests** means treat it as a multi-project container. Document the user-facing apps/packages, not the root's internal orchestration scripts.
 
 | Repo Type | Primary Reader | Belongs in README | Keep OUT of README |
 | :--- | :--- | :--- | :--- |

@@ -57,12 +57,15 @@ Every item below is a common failure mode when AI agents generate READMEs. Check
 - **Why it's wrong:** External platforms cannot access files on your local PC, and git-ignored files won't exist on GitHub — the image or link breaks immediately.
 - **Fix:** Only use relative paths for **committed files inside the same repo** rendered on that repo host. Everywhere else, use a verified public HTTPS URL (e.g. a real hosted asset) or omit the path and tell the user to upload the image directly.
 
-## 12. Misclassifying a Monorepo Workspace Root
-- **Symptom:** Reading only the root `package.json` (`"private": true`, no exports) and documenting internal workspace scripts or treating a pnpm/Turborepo root as the user-facing library or app.
-- **Why it's wrong:** Users end up seeing internal orchestration commands instead of the real packages under `apps/*` or `packages/*`.
-- **Fix:** Always inspect `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `Cargo.toml` `[workspace]`, or `go.work` before picking archetypes.
+## 12. Misclassifying a Monorepo / Polyglot Container Root
+- **Symptom:** Reading only the root `package.json` (`"private": true`, no exports), or missing a polyglot container repo (e.g. a .NET backend with several `*.csproj` files plus a Next.js frontend and no JS workspace marker) and documenting it as a single project.
+- **Why it's wrong:** Users end up seeing internal orchestration commands or missing the real architecture of the sub-projects.
+- **Fix:** Check ecosystem workspace markers (`workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `*.sln` / `*.slnx`, `[tool.uv.workspace]`, `settings.gradle*`, `Cargo.toml` `[workspace]`, `go.work`, `WORKSPACE` / `MODULE.bazel`), **and fall back to counting project manifests** under the root (skipping build/vendor dirs). Treat 2+ manifests as a multi-project candidate.
 
-## 13. Quiet README Rot on Incremental Edits (Stale Links & Scripts)
-- **Symptom:** Updating an existing README while leaving behind renamed `npm run <script>` commands, removed CLI flags, or relative links like `[CONTRIBUTING.md](CONTRIBUTING.md)` that don't exist on disk.
+## 13. Quiet README Rot on Incremental Edits (Stale Links, Scripts & Flags)
+- **Symptom:** Updating an existing README while leaving behind renamed `npm run <script>` commands, workspace scripts checked against the wrong `package.json`, stale CLI flags copied from another doc/example, or relative links like `[CONTRIBUTING.md](CONTRIBUTING.md)` that don't exist on disk.
 - **Why it's wrong:** Looks accurate at a glance, breaks the first time a reader clicks or copies it.
-- **Fix:** During every edit, verify all documented script names against `package.json` (and relevant manifests) and check that every relative Markdown link resolves to a real committed file.
+- **Fix:**
+  - Verify every relative Markdown link resolves to a real committed file.
+  - Resolve `pnpm --filter <pkg>` / `yarn workspace <pkg>` / `npm -w <pkg>` scripts against **that package's** `package.json`, not the root manifest.
+  - Verify CLI flags against the actual **argument parser definitions** (including shared options modules) or `--help` output — never just another doc/example file.

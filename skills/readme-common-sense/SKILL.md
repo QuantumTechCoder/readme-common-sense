@@ -13,7 +13,8 @@ Before drafting or rewriting a README, follow these steps in order.
 
 Read only what you need to identify the repo type, audience, and real facts:
 
-- **Workspace / monorepo checks first:** Check root `package.json` (`"workspaces"`, `"private": true`), `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `Cargo.toml` (`[workspace]`), `go.work`, and `apps/*` / `packages/*`. Never misclassify a private workspace root as the user-facing app/library or document internal root scripts as public install commands.
+- **Workspace / monorepo checks first:** Check root `package.json` (`"workspaces"`, `"private": true`), `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `lerna.json`, `*.sln` / `*.slnx`, `[tool.uv.workspace]` (in `pyproject.toml`), `settings.gradle` / `settings.gradle.kts`, `Cargo.toml` (`[workspace]`), `go.work`, and `WORKSPACE` / `MODULE.bazel`.
+- **Universal monorepo fallback:** If no workspace marker matches at the root, count project manifests beneath the root (`package.json`, `pyproject.toml`, `*.csproj`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle*`, skipping `node_modules`, `bin`, `obj`, `target`, `dist`, `.venv`). Treat **2+ manifests** as a multi-project / monorepo candidate before picking an archetype. Never misclassify a container/workspace root as a single app/library or document internal root scripts as user-facing installs.
 - **Manifests & configs:** `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `action.yml` / `action.yaml`, `.github/workflows/*.yml`, `wrangler.toml`, `vercel.json`, `netlify.toml`, `CNAME`, `Dockerfile`, `docker-compose.yml`
 - **Existing docs & metadata:** `README.md`, `CONTRIBUTING.md`, `LICENSE`, `git remote -v`
 - **Source clues:** entry points, actual CLI flags, real exports, existing screenshots/assets
@@ -73,7 +74,11 @@ Verify every item before finalizing a README:
 2. **Context-aware hosting check:** Are owner-only deploy/hosting/DNS steps excluded from hosted site READMEs, while user-facing permissions/secrets/inputs are kept for Actions/workflows/self-hosted apps?
 3. **Unrequested-file check:** Did you avoid creating an unrequested `DEPLOY.md`?
 4. **Action check:** Is the main action (live URL, install, or usage) immediately visible near the top?
-5. **Links, scripts & accuracy check:** Does every relative Markdown link resolve to a real committed file on disk? Do all documented `npm run <script>` commands and CLI flags match current manifests/source (especially during incremental edits)? Are unverified external claims clearly avoided or flagged?
+5. **Links, scripts, flags & accuracy check:**
+   - Does every relative Markdown link resolve to a real committed file on disk?
+   - **Workspace-scoped scripts:** Resolve root `npm run <script>` against the root `package.json`; resolve `pnpm --filter <pkg>`, `yarn workspace <pkg>`, `npm -w <pkg>`, or a command inside `packages/<pkg>/README.md` against **that package's** `package.json` (not the root one). Resolve `make <target>` against the nearest `Makefile`.
+   - **CLI flags (source of truth):** Verify documented flags against actual **argument parser definitions** (including shared options modules imported by subcommands, e.g. `commander`, `yargs`, `parseArgs`, `argparse`, `click`, `clap`, `cobra`) or `--help` output from the local binary when safe — never trust another doc/example file alone, since renamed flags rot in both places.
+   - Are unverified external claims clearly avoided or flagged?
 6. **Privacy & reachability check:** Are there zero local paths, secrets, real `.env` values, git-ignored links, or relative paths intended for external platforms?
 7. **Preservation & identity check:** Did you preserve useful technical caveats, compatibility notes, and the project's existing voice rather than chopping blindly for brevity?
 8. **Readability & slop check:** Is it clean, modern, and scannable with only verified badges, minimal tasteful emoji, and zero hype filler?
