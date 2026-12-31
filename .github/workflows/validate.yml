@@ -24,6 +24,8 @@ jobs:
           node scripts/package.mjs
           node --check scripts/check-readme.mjs
           node scripts/check-readme.mjs README.md
+          node --check scripts/test-check-readme.mjs
+          node scripts/test-check-readme.mjs
 
       - name: Validate plugin manifest, SKILL.md frontmatter, and relative links
         run: |
