@@ -15,13 +15,15 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check installer and packager scripts
+      - name: Check installer, packager, and README preflight scripts
         run: |
           node --check scripts/install.mjs
           node scripts/install.mjs --help
           node scripts/install.mjs --dry-run
           node --check scripts/package.mjs
           node scripts/package.mjs
+          node --check scripts/check-readme.mjs
+          node scripts/check-readme.mjs README.md
 
       - name: Validate plugin manifest, SKILL.md frontmatter, and relative links
         run: |

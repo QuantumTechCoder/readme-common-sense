@@ -90,6 +90,15 @@ For tools that read instruction files instead of Agent Skills, copy the matching
 - **Verifies facts and protects privacy** — zero fabricated flags, fake badges, leaked local paths, or secrets.
 - **Cuts AI slop** and preserves accurate human-written sections on edits.
 
+## Optional Preflight Check
+
+Run the zero-dependency mechanical checker on any `README.md` to catch broken relative links, leaked local paths, leftover `TODO`/`FIXME`/`TBD` markers, or accidental massive rewrites:
+
+```sh
+node scripts/check-readme.mjs README.md
+node scripts/check-readme.mjs README.md --compare old-README.md --max-shrink-pct 40
+```
+
 ## Contributing & License
 
 Contributions (especially real-world AI README fails) are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
