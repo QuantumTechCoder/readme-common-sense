@@ -6,9 +6,9 @@ alwaysApply: false
 
 When creating, rewriting, or updating a README:
 
-1. Inspect repo signals first — including monorepo configs (`workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `apps/*`, `packages/*`, `action.yml`, `wrangler.toml`, `vercel.json`, `netlify.toml`, `CNAME`, `LICENSE`, `git remote -v`).
+1. Inspect repo signals first — including polyglot monorepos (`workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `*.sln`, `[tool.uv.workspace]`, `settings.gradle*`, `Cargo.toml` `[workspace]`, `go.work`, `action.yml`, `wrangler.toml`, `vercel.json`, `netlify.toml`, `CNAME`, `LICENSE`, `git remote -v`). If no marker matches, count project manifests under root (skipping build/vendor dirs); 2+ means multi-project repo.
 2. Compose archetypes when a repo combines roles (e.g., `Library + CLI`, `CLI + GitHub Action + Reusable Workflow`). Confirm genuine ambiguities with 2–3 short questions only when needed.
 3. Apply rules contextually: keep owner-only deploy/hosting/DNS/CI steps out of hosted website READMEs (and do NOT create an unrequested `DEPLOY.md`), while keeping user-facing permissions, inputs, and secrets for GitHub Actions, reusable workflows, and self-hostable apps.
-4. Distinguish locally verified facts from external/CI claims. On incremental edits, verify every relative Markdown link resolves on disk and every documented `npm run <script>` or CLI flag matches current manifests/source.
+4. Distinguish locally verified facts from external/CI claims. On incremental edits, verify every relative Markdown link resolves on disk, resolve workspace-scoped scripts against the target package's `package.json` (not root), and verify CLI flags against parser definitions (including shared options modules) or `--help` output.
 5. Never leak local paths, secrets, real `.env` values, or internal notes. Never put relative/local asset paths (`./img.png`) in content rendered outside the repo (dev.to, npm, PyPI, release notes) or link to git-ignored files from `README.md`.
 6. Prioritize preservation before brevity (keep useful technical caveats, type-safety notes, and compatibility reqs) and readability/project identity over forced aesthetics. Aim for sleek, modern, scannable prose with verified badges, real visuals where applicable, minimal tasteful emoji, and zero AI-slop filler.
