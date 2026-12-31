@@ -60,6 +60,85 @@ function parseArgs(argv) {
   return { file, maxBytes, compareFile, maxShrinkPct, allowTodo };
 }
 
+/**
+ * Mask fenced code blocks respecting CommonMark fence character (` or ~)
+ * and minimum closing fence length (>= opening fence length), while
+ * preserving line count so reported line numbers stay accurate.
+ */
+function maskFencedBlocks(raw) {
+  const srcLines = raw.split(/\r?\n/);
+  const outLines = [];
+  let fenceChar = null;
+  let fenceLen = 0;
+
+  for (const line of srcLines) {
+    if (fenceChar === null) {
+      const openMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (openMatch) {
+        fenceChar = openMatch[1][0];
+        fenceLen = openMatch[1].length;
+        outLines.push("");
+      } else {
+        outLines.push(line);
+      }
+    } else {
+      const closeRe = new RegExp(`^\\s{0,3}${fenceChar}{${fenceLen},}\\s*$`);
+      if (closeRe.test(line)) {
+        fenceChar = null;
+        fenceLen = 0;
+      }
+      outLines.push("");
+    }
+  }
+
+  return outLines;
+}
+
+/**
+ * Extract the path target from an inline Markdown link destination or
+ * reference definition (supports spaces, <angle brackets>, and optional titles).
+ */
+function cleanDestination(rawDest) {
+  let dest = rawDest.trim();
+  if (!dest) return "";
+
+  if (dest.startsWith("<")) {
+    const closeIdx = dest.indexOf(">");
+    if (closeIdx !== -1) {
+      dest = dest.slice(1, closeIdx);
+    }
+  } else {
+    // Strip optional trailing title like: ./path with spaces.md "Title"
+    dest = dest.replace(/\s+(?:"[^"]*"|'[^']*'|\([^)]*\))\s*$/, "");
+  }
+
+  // Strip fragment (#section) and query (?foo=bar)
+  dest = dest.split("#")[0].split("?")[0].trim();
+  return dest;
+}
+
+function validateTarget(target, lineNo, baseDir, issues, label = "Broken relative link") {
+  if (!target) return;
+  if (/^(https?:|mailto:|tel:|data:)/i.test(target)) return;
+  if (/^([a-zA-Z]:\\|\/Users\/|\/home\/)/.test(target)) {
+    issues.push(`Line ${lineNo}: Unreachable local machine path "${target}"`);
+    return;
+  }
+
+  const decoded = (() => {
+    try {
+      return decodeURIComponent(target);
+    } catch {
+      return target;
+    }
+  })();
+
+  const targetPath = path.resolve(baseDir, decoded);
+  if (!fs.existsSync(targetPath)) {
+    issues.push(`Line ${lineNo}: ${label} "${target}"`);
+  }
+}
+
 const opts = parseArgs(process.argv.slice(2));
 const resolvedFile = path.resolve(opts.file);
 
@@ -70,58 +149,64 @@ if (!fs.existsSync(resolvedFile)) {
 
 const raw = fs.readFileSync(resolvedFile, "utf8");
 const bytes = Buffer.byteLength(raw, "utf8");
+const baseDir = path.dirname(resolvedFile);
 const issues = [];
 
-// Strip fenced code blocks before link/placeholder checks
-const fenceRe = /```[\s\S]*?```/g;
-const noFences = raw.replace(fenceRe, (m) => m.replace(/[^\n]/g, ""));
-const lines = noFences.split(/\r?\n/);
+const lines = maskFencedBlocks(raw);
 
-// 1. Check relative Markdown links [text](target) and HTML src/href
-const mdLinkRe = /\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)/g;
-const htmlAttrRe = /\b(?:src|href)=["']([^"'#]+)(?:#[^"']*)?["']/g;
+// Inline links [text](dest) — allows spaces, angle brackets, and optional titles
+const mdLinkRe = /\[[^\]]*\]\(([^)]+)\)/g;
+// HTML src/href attributes
+const htmlAttrRe = /\b(?:src|href)=["']([^"']+)["']/g;
+// Reference link definitions: [ref]: ./path with spaces.md "Optional title"
+const refDefRe = /^\s{0,3}\[([^\]]+)\]:\s*(.+)$/;
 
 for (let i = 0; i < lines.length; i++) {
   const line = lines[i];
   const lineNo = i + 1;
 
-  for (const re of [mdLinkRe, htmlAttrRe]) {
-    re.lastIndex = 0;
-    let m;
-    while ((m = re.exec(line)) !== null) {
-      const target = m[1].trim();
-      if (/^(https?:|mailto:|tel:|data:)/i.test(target)) continue;
-      if (/^([a-zA-Z]:\\|\/Users\/|\/home\/)/.test(target)) {
-        issues.push(`Line ${lineNo}: Unreachable local machine path "${target}"`);
-        continue;
-      }
-      const targetPath = path.resolve(path.dirname(resolvedFile), target);
-      if (!fs.existsSync(targetPath)) {
-        issues.push(`Line ${lineNo}: Broken relative link "${target}"`);
-      }
-    }
+  // 1. Check reference link definitions [ref]: path
+  const refMatch = line.match(refDefRe);
+  if (refMatch) {
+    const dest = cleanDestination(refMatch[2]);
+    validateTarget(dest, lineNo, baseDir, issues, `Broken reference link [${refMatch[1]}]`);
+    continue;
   }
 
-  // 2. Check leaked local paths in prose
-  if (/(?:[a-zA-Z]:\\Users\\|\/Users\/[A-Za-z0-9._-]+\/|\/home\/[A-Za-z0-9._-]+\/)/.test(line)) {
+  // Strip inline backtick code spans before scanning inline links/paths/TODOs
+  const noInlineCode = line.replace(/`[^`]*`/g, "");
+
+  // 2. Check inline Markdown links and HTML src/href
+  mdLinkRe.lastIndex = 0;
+  let m;
+  while ((m = mdLinkRe.exec(noInlineCode)) !== null) {
+    const dest = cleanDestination(m[1]);
+    validateTarget(dest, lineNo, baseDir, issues);
+  }
+
+  htmlAttrRe.lastIndex = 0;
+  while ((m = htmlAttrRe.exec(noInlineCode)) !== null) {
+    const dest = cleanDestination(m[1]);
+    validateTarget(dest, lineNo, baseDir, issues);
+  }
+
+  // 3. Check leaked local paths in prose
+  if (/(?:[a-zA-Z]:\\Users\\|\/Users\/[A-Za-z0-9._-]+\/|\/home\/[A-Za-z0-9._-]+\/)/.test(noInlineCode)) {
     issues.push(`Line ${lineNo}: Possible leaked local machine path`);
   }
 
-  // 3. Check leftover TODO/FIXME/TBD markers (ignoring inline backtick references)
-  if (!opts.allowTodo) {
-    const noInlineCode = line.replace(/`[^`]*`/g, "");
-    if (/\b(?:TODO|FIXME|TBD)\b/.test(noInlineCode)) {
-      issues.push(`Line ${lineNo}: Leftover TODO/FIXME/TBD marker`);
-    }
+  // 4. Check leftover TODO/FIXME/TBD markers
+  if (!opts.allowTodo && /\b(?:TODO|FIXME|TBD)\b/.test(noInlineCode)) {
+    issues.push(`Line ${lineNo}: Leftover TODO/FIXME/TBD marker`);
   }
 }
 
-// 4. Max byte cap
+// 5. Max byte cap
 if (opts.maxBytes !== null && bytes > opts.maxBytes) {
   issues.push(`File size (${bytes} bytes) exceeds --max-bytes (${opts.maxBytes} bytes)`);
 }
 
-// 5. Rewrite shrink guard
+// 6. Rewrite shrink guard
 if (opts.compareFile) {
   const oldPath = path.resolve(opts.compareFile);
   if (!fs.existsSync(oldPath)) {
